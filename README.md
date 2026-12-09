@@ -44,9 +44,13 @@ JSON 支援下列 `type`：
 
 可直接提供 `x`、`y`、`w`、`h`，也可省略座標並使用 `position` 自動定位。文字會自動換行與縮小字級；對話框超出面板、彼此重疊或設定錯誤時，腳本會停止並顯示原因。
 
+## 前置安裝
+
+本技能要搭配基本必裝 repo **[teach-file-toolkit](https://github.com/changyiwu/teach-file-toolkit)**：腳本跑在它的 `file-toolkit` 技能提供的共用 Python 環境裡。請先照該 repo 的說明裝好 `file-toolkit`。
+
 ## 使用方式
 
-腳本是 Python（Pillow），跑在 `file-toolkit` 技能的共用環境裡。先取得直譯器路徑：
+腳本是 Python（Pillow），跑在 `file-toolkit` 技能的共用環境裡。先取得直譯器路徑（下面以 Claude Code 的安裝位置為例；其他 Agent 換成自己的全域技能目錄，技能本身會自動找）：
 
 ```powershell
 $PY = & (Join-Path $HOME '.claude/skills/file-toolkit/scripts/ensure_env.ps1') | Select-Object -Last 1

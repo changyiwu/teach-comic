@@ -79,10 +79,18 @@ description: >
 
 ### 第 0 步：定位技能目錄
 
-腳本是 Python（Pillow），跑在 `file-toolkit` 的共用環境裡。技能檔可能在專案裡，也可能在某個 Agent 的全域技能目錄。開工先跑一次，同時取得直譯器與技能目錄的絕對路徑：
+腳本是 Python（Pillow），跑在 `file-toolkit` 的共用環境裡（基本必裝 repo [teach-file-toolkit](https://github.com/changyiwu/teach-file-toolkit)）。技能檔可能在專案裡，也可能在某個 Agent 的全域技能目錄。開工先跑一次，同時取得直譯器與技能目錄的絕對路徑：
 
 ```powershell
-$PY = & (Join-Path $HOME '.claude/skills/file-toolkit/scripts/ensure_env.ps1') | Select-Object -Last 1
+# file-toolkit 是全域技能，依序在四個 Agent 的全域技能目錄找
+$toolkit = @(
+  (Join-Path $HOME '.claude/skills/file-toolkit')
+  (Join-Path $HOME '.agents/skills/file-toolkit')
+  (Join-Path $HOME '.config/opencode/skills/file-toolkit')
+  (Join-Path $HOME '.gemini/config/skills/file-toolkit')
+) | Where-Object { Test-Path (Join-Path $_ 'scripts/ensure_env.ps1') } | Select-Object -First 1
+if (-not $toolkit) { throw '找不到全域技能 file-toolkit：請先安裝基本 repo teach-file-toolkit（https://github.com/changyiwu/teach-file-toolkit）' }
+$PY = & (Join-Path $toolkit 'scripts/ensure_env.ps1') | Select-Object -Last 1
 $candidates = @(
   (Join-Path (Get-Location).Path 'skills/comic')
   (Join-Path $HOME '.claude/skills/comic')
