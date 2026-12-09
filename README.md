@@ -50,10 +50,17 @@ JSON 支援下列 `type`：
 
 ## 使用方式
 
-腳本是 Python（Pillow），跑在 `file-toolkit` 技能的共用環境裡。先取得直譯器路徑（下面以 Claude Code 的安裝位置為例；其他 Agent 換成自己的全域技能目錄，技能本身會自動找）：
+腳本是 Python（Pillow），跑在 `file-toolkit` 技能的共用環境裡。先取得直譯器路徑（依序在四個 Agent 的全域技能目錄找）：
 
 ```powershell
-$PY = & (Join-Path $HOME '.claude/skills/file-toolkit/scripts/ensure_env.ps1') | Select-Object -Last 1
+$toolkit = @(
+  (Join-Path $HOME '.claude/skills/file-toolkit')
+  (Join-Path $HOME '.agents/skills/file-toolkit')
+  (Join-Path $HOME '.config/opencode/skills/file-toolkit')
+  (Join-Path $HOME '.gemini/config/skills/file-toolkit')
+) | Where-Object { Test-Path (Join-Path $_ 'scripts/ensure_env.ps1') } | Select-Object -First 1
+if (-not $toolkit) { throw '找不到全域技能 file-toolkit：請先安裝基本 repo teach-file-toolkit（https://github.com/changyiwu/teach-file-toolkit）' }
+$PY = & (Join-Path $toolkit 'scripts/ensure_env.ps1') | Select-Object -Last 1
 ```
 
 先標準化原圖：
