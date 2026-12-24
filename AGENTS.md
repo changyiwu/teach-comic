@@ -12,7 +12,7 @@
 
 <!-- 目前無固定時程 -->
 
-## 目標與路線圖
+## 待辦
 
 - [x] 階段一：`comic` Skill 與 `raw → normalized → final` 三階段工作流成形
 - [x] 階段二：規則整合為跨 Agent `AGENTS.md`，移除舊規則檔並同步 README
@@ -40,14 +40,6 @@ teach-comic/
 ├─ .agents/  .gitignore
 ```
 
-## 同步層級（本專案初始化至第 3 層級）
-
-| 層級 | 平台 | 位置 | 讀取時機 |
-|------|------|------|---------|
-| L1 | 本地（GDrive） | `AGENTS.md`＋`handoff.md` | 每個 session |
-| L2 | GitHub | https://github.com/changyiwu/teach-comic （公開，預設分支 `main`） | 指定時 |
-| L3 | Obsidian | `teach-comic/專案工作流程.md` | 有需要時 |
-
 ## 三個檔案的職責（依「時效性」分家，不是依「詳細程度」）
 
 | 檔案 | 時效 | 寫入方式 | 放什麼 |
@@ -62,6 +54,7 @@ teach-comic/
 
 ## 工作約定
 
+- 同步：GitHub `changyiwu/teach-comic`（公開）；Obsidian 筆記 `teach-comic/專案工作流程.md`。
 - 任何 Agent、任何電腦：**開工先讀 `handoff.md`，收工必更新 `handoff.md`**
 - 修改共用檔案前先讀最新內容，避免覆蓋其他 Agent 的變更
 - 所有回應與文件使用繁體中文；涉及檔案操作時回報完整產出位置
