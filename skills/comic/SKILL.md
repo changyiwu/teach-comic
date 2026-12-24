@@ -147,7 +147,7 @@ if (-not $skillDir) { throw '找不到 comic 的 scripts 目錄' }
   --output-path "output/comic_point_x_normalized.png"
 ```
 
-預設使用置中裁切。若不希望裁切，可加上 `--fit letterbox`；只有明確接受變形時才使用 `--fit stretch`。
+預設使用置中裁切。若不希望裁切，可加上 `--fit letterbox`；只有明確接受變形時才使用 `--fit stretch`。`_normalized.png` 已存在且確定要替換時加 `--force`。
 
 ### 第 5 步：建立文字排版 JSON
 
@@ -182,7 +182,7 @@ if (-not $skillDir) { throw '找不到 comic 的 scripts 目錄' }
 
 先自行內縮（例如填「最大內接矩形」）等於縮兩次，可用寬高只剩一半，字級掉到 `min_font_size` 仍排不下，腳本會直接報 `Text does not fit`。
 
-`text` **支援 `\n` 強制換行**（腳本以 GDI+ `MeasureString`／`DrawString` 排字，原生吃換行字元）。自動換行只看寬度，會把數學式從中間拆開（例如 `4×(-2)` 和 `= -8` 被拆到兩行），排數學式或想控制斷句時，直接在 `text` 裡寫死換行點：
+`text` **支援 `\n` 強制換行**（腳本先依 `\n` 切段，每段再依寬度折行）。自動換行只看寬度，會把數學式從中間拆開（例如 `4×(-2)` 和 `= -8` 被拆到兩行），排數學式或想控制斷句時，直接在 `text` 裡寫死換行點：
 
 ```json
 { "panel": 3, "type": "shout", "x": 40, "y": 60, "w": 160, "h": 114,
@@ -191,25 +191,25 @@ if (-not $skillDir) { throw '找不到 comic 的 scripts 目錄' }
 
 同一個原因，窄泡裡的等號用**半形 `=`**，比全形 `＝` 省下約一個全形字寬，常常就是能不能排成一行的關鍵。
 
-`type` 在此模式下只影響文字樣式與內距，不會畫出任何框線或尾巴：
+`type` 在此模式下只影響字重與內距，不會畫出任何框線或尾巴：
 
 | type | 對應底圖的泡 | 文字樣式 |
 |---|---|---|
-| `speech` | 一般橢圓泡 | 一般字重 |
-| `thought` | 雲朵狀思考泡 | 一般字重，內距略大 |
-| `narration` | 方形旁白框 | 一般字重 |
-| `shout` | 鋸齒爆炸泡 | 粗體強調 |
-| `whisper` | 虛線泡 | 較小字級 |
+| `speech` | 一般橢圓泡 | 粗體 |
+| `thought` | 雲朵狀思考泡 | 粗體 |
+| `narration` | 方形旁白框 | 粗體 |
+| `shout` | 鋸齒爆炸泡 | 粗體，內距較大 |
+| `whisper` | 虛線泡 | 一般字重（不加粗） |
 
 選用欄位：
 
-- `font_size`：偏好的最大字級。
+- `font_size`：偏好的最大字級，1080×1350 的圖預設 22。
 - `min_font_size`：允許縮小的最小字級，預設 12。
 - `text_color`：文字顏色，可用名稱（`white`）或十六進位（`#FFFFFF`），預設黑色。泡是深色底、或文字要放進黑板等深色載體時使用。
 
 腳本會自動檢查：面板編號、必要欄位、座標範圍、區塊重疊及文字是否能放入。文字會自動換行並逐級縮小。
 
-`speaker_x`、`speaker_y`、`position`、`draw_bubble` 這些欄位只在腳本自己畫框（`-DrawBubbles`）時才有意義，本工作流不使用。
+`speaker_x`、`speaker_y`、`position`、`draw_bubble` 這些欄位只在腳本自己畫框（`--draw-bubbles`）時才有意義，本工作流不使用。
 
 ### 第 6 步：輸出最終漫畫
 
@@ -222,11 +222,11 @@ if (-not $skillDir) { throw '找不到 comic 的 scripts 目錄' }
   --json-path "output/comic_point_x_bubbles.json"
 ```
 
-若最終檔案已存在且使用者確定要替換，加入 `-Force`。只有刻意需要重疊時才加入 `-AllowOverlap`。
+若最終檔案已存在且使用者確定要替換，加入 `--force`。只有刻意需要重疊時才加入 `--allow-overlap`。
 
 #### 底圖的泡不堪用時
 
-不要用腳本補畫框，回第 3 步重生原圖。腳本仍保留繪框能力（`-DrawBubbles`，或個別筆設 `"draw_bubble": true`），但只當作生圖反覆失敗時的臨時退路，不是預設流程；此時 `speaker_x`、`speaker_y`、`position` 這些欄位才會生效。
+不要用腳本補畫框，回第 3 步重生原圖。腳本仍保留繪框能力（`--draw-bubbles`，或個別筆設 `"draw_bubble": true`），但只當作生圖反覆失敗時的臨時退路，不是預設流程；此時 `speaker_x`、`speaker_y`、`position` 這些欄位才會生效。
 
 例外只有一種：**畫面沒有留白可放旁白時，不要硬加旁白框**。優先把文字放進畫面既有的載體（黑板、招牌、螢幕、便條），並用 `text_color` 配合底色（深色底用白字）。
 
@@ -237,7 +237,7 @@ if (-not $skillDir) { throw '找不到 comic 的 scripts 目錄' }
 3. 檢查文字都落在泡的內部，沒有壓到邊、也沒有溢出。
 4. 檢查泡的型式與對白語氣相符（思考、低語、大聲、一般、旁白）。
 5. 檢查泡沒有遮住主角臉部或核心教材圖示。
-6. 檢查沒有出現「框中框」；若有，代表誤加了 `-DrawBubbles`。
+6. 檢查沒有出現「框中框」；若有，代表誤加了 `--draw-bubbles`。
 7. 使用新的檔名展示修訂版，避免介面沿用舊圖片快取。
 8. 在對話中嵌入 `output/comic_point_x_final.png`。
 
@@ -251,4 +251,4 @@ if (-not $skillDir) { throw '找不到 comic 的 scripts 目錄' }
 
 程式只該在 `teach-comic` 專案的原始檔改，改完跑測試，再用 `skill-sync` 同步到各 Agent 的全域技能目錄；不要直接編輯全域副本。
 
-測試涵蓋：4:5 標準化、五種對話框、長文字自動縮放、預設不繪框、`-DrawBubbles` 退路、JSON 驗證、禁止覆寫原圖、黑色區塊回歸及暫存檔清理。
+測試涵蓋：4:5 標準化、五種對話框、長文字自動縮放、預設不繪框、`--draw-bubbles` 退路、JSON 驗證、禁止覆寫原圖、黑色區塊回歸及暫存檔清理。
