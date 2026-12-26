@@ -32,6 +32,7 @@ Agent 技能 `comic`：把教材重點做成適合電腦與手機閱讀的教學
 ## 內容
 
 - `skills/comic/SKILL.md`：工作流程（Agent 讀這份）。
+- `skills/comic/references/math-notation.md`：國中數學的記號與寫法（共用副本，不就地改）。
 - `skills/comic/scripts/normalize_comic.py`：把原圖標準化為 1080×1350。
 - `skills/comic/scripts/add_captions_json.py`：驗證 JSON 並把中文排進泡裡。
 - `skills/comic/scripts/comic_common.py`：字型解析、中文折行、泡型幾何（兩支腳本共用）。

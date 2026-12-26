@@ -13,6 +13,7 @@
 ## 專案專屬規則
 
 - 動工前先完整讀 `skills/comic/SKILL.md`。漫畫規格、對話泡與 JSON 座標的規則只寫在那裡，本檔與 README 不重抄。
+- `skills/comic/references/math-notation.md` 與 `shared_check.py` 是共用副本（列在 `shared-tools.lock.json`），不就地改；`python shared_check.py` 檢查有沒有被改過。
 - 對話泡一律由生圖階段畫出，腳本只排字。泡不堪用就重生原圖，不要用腳本補畫框。
 - 原始生圖不可被後製腳本覆寫；衍生檔用 `_normalized`、`_final` 後綴。
 - `output/` 裡的 `_raw.png`、`_bubbles.json`、`_prepped.png` 是付費生成且只有這一份，不可刪。
