@@ -1,0 +1,7 @@
+# 本專案的程式匯入的第三方套件。
+# 方括號標籤的不用照這份裝，由標籤寫的地方提供（說明在各標籤上一行）。
+# 程式新增匯入時要登記在這裡；media-toolkit 的 sync/doctor.py 會對照程式的匯入，漏了會報。
+
+# file-toolkit 環境：全域技能 file-toolkit 的共用 Python 環境（ensure_env.ps1 印出的直譯器），
+# 不要另外 pip install 或用 uv 另建環境
+# [file-toolkit 環境] Pillow
